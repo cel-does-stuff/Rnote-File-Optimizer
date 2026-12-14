@@ -52,7 +52,17 @@ for i in range(len(strokes)):
         else:
             break
 
-    if (not testMode) or (not silentMode):
+    # Find duplicated points next to each other
+    tempSegmentList = []
+    for j in range(len(segmentList) - 1):
+        if ("lineto" in segmentList[j]):
+            if segmentList[j]["lineto"]["end"]["pos"] != segmentList[j + 1]["lineto"]["end"]["pos"]:
+                tempSegmentList.append(j)
+            else:
+                continue
+    segmentList = tempSegmentList
+
+    if (not testMode) and (not silentMode):
         print(f"\rProcessing step {i}/{len(strokes)}...\033[K", end="", flush=True)
 
 # Compresses the file again
